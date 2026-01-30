@@ -1,0 +1,78 @@
+{
+  "name": "gemini3-plugin",
+  "displayName": "gemini3-plugin",
+  "description": "",
+  "version": "0.0.1",
+  "publisher": "chuanyi",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ZXXWTT/gemini-plugin.git"
+  },
+  "engines": {
+    "vscode": "^1.108.1"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "gemini3-plugin.helloWorld",
+        "title": "Hello World"
+      }
+    ],
+    "configuration": {
+      "title": "Gemini 3 Configuration",
+      "properties": {
+        "gemini.apiKey": {
+          "type": "string",
+          "default": "",
+          "description": "输入你的 Google Gemini API Key"
+        }
+      }
+    },
+    "views": {
+      "gemini-sidebar": [
+        {
+          "type": "webview",
+          "id": "gemini.chatView",
+          "name": "Thinking Panel"
+        }
+      ]
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "gemini-sidebar",
+          "title": "Gemini 3 Pro",
+          "icon": "$(sparkle)"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "webpack",
+    "watch": "webpack --watch",
+    "package": "webpack --mode production --devtool hidden-source-map",
+    "lint": "eslint src"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "@types/vscode": "^1.108.1",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^2.5.2",
+    "eslint": "^9.39.2",
+    "ts-loader": "^9.5.4",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.52.0",
+    "webpack": "^5.104.1",
+    "webpack-cli": "^6.0.1"
+  },
+  "dependencies": {
+    "@google/generative-ai": "^0.21.0"
+  }
+}
